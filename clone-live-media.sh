@@ -46,6 +46,7 @@ render_figlet_standard() {
       line = $0
       sub(/\r$/, "", line)
       sub(/@+$/, "", line)
+      gsub(/\\$/, " ", line)
       glyph_row++
       glyph[ glyph_code, glyph_row ] = line
       if (glyph_row == height) {
