@@ -38,6 +38,7 @@ render_figlet_standard() {
       split($0, header, " ")
       height = header[2]
       comment_lines = header[6]
+      glyph_code = 32
       next
     }
     FNR <= comment_lines + 1 { next }
