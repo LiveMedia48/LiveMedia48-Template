@@ -78,4 +78,4 @@ printf '\033[0;90m'
 printf '%s\n' 'DEVELOPMENT • AUTOMATION • OPEN SOURCE • AI INNOVATION • DIGITAL SOLUTIONS'
 printf '\033[0m\n'
 
-exec git clone "$repo_url" "$@"
+git clone "$repo_url" "$@"
