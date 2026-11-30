@@ -12,7 +12,7 @@ mkdir -p "$CONFIG_DIR"
 cat > "$BANNER_FILE" <<'BANNER'
 # Live Media banner for LiveMedia48 Git clones only.
 git() {
-  if [[ "${1-}" == "clone" && " $* " =~ github\.com[:/]LiveMedia48/ ]]; then
+  if [[ "${1-}" == "clone" ]] && case " $* " in *github.com[:/]LiveMedia48/*) true ;; *) false ;; esac; then
     printf '\n\033[1;32m'
     if command -v figlet >/dev/null 2>&1; then
       figlet -f standard "Live Media"
