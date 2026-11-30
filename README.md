@@ -1,20 +1,19 @@
 # LiveMedia48-Template
 Official repository template for Live Media 48 projects
 
-## Live Media clone banner
+## Clone any LiveMedia48 project with the banner
 
-To display the Live Media banner immediately before Git's normal clone progress when cloning any repository owned by `LiveMedia48`, install the optional shell integration once:
-
-```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/LiveMedia48/LiveMedia48-Template/main/scripts/install-live-media-clone-banner.sh)
-```
-
-Then run the usual command:
+Run this one-shot command, replacing `REPOSITORY` with the project name:
 
 ```bash
-git clone https://github.com/LiveMedia48/REPOSITORY.git
+bash <(curl -fsSL https://raw.githubusercontent.com/LiveMedia48/LiveMedia48-Template/main/clone-live-media.sh) https://github.com/LiveMedia48/REPOSITORY.git
 ```
 
-The banner appears only for `git clone` commands targeting `github.com/LiveMedia48/`. Other Git commands and clones from other owners are unchanged. The installer adds a small function to the current user's Bash or Zsh startup file; it does not execute repository code. Uninstall by removing the marked source line from `~/.bashrc` or `~/.zshrc` and deleting `~/.config/live-media48/`.
+The Live Media banner appears first, followed immediately by Git's real clone progress. This works in Bash on Kali Linux and Termux. It does not install anything, edit `.bashrc` or `.zshrc`, or change system settings. It only runs the requested `git clone`.
 
-**Note:** GitHub does not execute scripts during an ordinary `git clone`. Each person must explicitly run the installer once to enable this behavior.
+You can also download this file and run it locally:
+
+```bash
+bash clone-live-media.sh https://github.com/LiveMedia48/REPOSITORY.git
+```
+
